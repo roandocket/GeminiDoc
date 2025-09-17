@@ -1,0 +1,111 @@
+{
+  "title": "Análise de Matrícula de Imóvel",
+  "description": "Schema para validar o JSON canônico resultante da análise de uma matrícula de imóvel.",
+  "type": "OBJECT",
+  "properties": {
+    "tempo_processamento_rea": {
+      "type": "INTEGER",
+      "description": "Tempo de processamento da análise em segundos."
+    },
+    "numero_matricula": {
+      "type": "STRING",
+      "description": "Número da matrícula do imóvel."
+    },
+    "nome_cartorio": {
+      "type": "STRING",
+      "description": "Nome do cartório de registro de imóveis."
+    },
+    "localizacao_cartorio": {
+      "type": "STRING",
+      "description": "Cidade e estado onde o cartório está localizado."
+    },
+    "total_paginas": {
+      "type": "INTEGER",
+      "description": "Número total de páginas no documento da matrícula."
+    },
+    "total_blocos": {
+      "type": "INTEGER",
+      "description": "Número total de blocos de texto identificados na matrícula."
+    },
+    "blocos": {
+      "type": "ARRAY",
+      "description": "Lista de blocos de texto analisados da matrícula.",
+      "items": {
+        "type": "OBJECT",
+        "properties": {
+          "idx": { "type": "INTEGER" },
+          "label": { "type": "INTEGER", "description": "Código numérico que representa o tipo de averbação/registro." },
+          "label_tipo": { "type": "STRING", "description": "Descrição textual do tipo de averbação/registro (ex: DESCRITIVO_IMOVEL, PENHORA, etc.)." },
+          "categoria": { "type": "STRING", "nullable": true },
+          "texto": { "type": "STRING" },
+          "score": { "type": "NUMBER" },
+          "pagina": { "type": "INTEGER" },
+          "idx_bloco_abertura": { "type": "INTEGER", "nullable": true },
+          "idx_bloco_fechamento": { "type": "INTEGER", "nullable": true },
+          "extracoes": {
+            "type": "OBJECT",
+            "description": "Dados estruturados extraídos do texto do bloco. Preencha APENAS os campos relevantes para o 'label_tipo' deste bloco. Os demais devem ser omitidos ou nulos.",
+            "properties": {
+              "numero_registro": { "type": "STRING", "nullable": true },
+              "data_registro": { "type": "STRING", "nullable": true },
+              "data_vencimento": { "type": "STRING", "nullable": true },
+              "data_escritura": { "type": "STRING", "nullable": true },
+              "valor_divida": { "type": "STRING", "nullable": true },
+              "grau": { "type": "STRING", "nullable": true },
+              "numero_processo": { "type": "STRING", "nullable": true },
+              "nome_acao": { "type": "STRING", "nullable": true },
+              "vara": { "type": "STRING", "nullable": true },
+              "valor_transferencia": { "type": "ARRAY", "nullable": true, "items": { "type": "STRING" } },
+              "valor_avaliacao": { "type": "ARRAY", "nullable": true, "items": { "type": "STRING" } },
+              "registros_anteriores": { "type": "STRING", "nullable": true },
+              "atualizacao_imovel": { "type": "ARRAY", "nullable": true, "items": { "type": "OBJECT", "properties": { "INSIMOBI": { "type": "STRING" } } } },
+              "imovel": {
+                "type": "OBJECT", "nullable": true,
+                "properties": {
+                  "zona_imovel": { "type": "STRING", "nullable": true },
+                  "tipo_imovel": { "type": "STRING", "nullable": true },
+                  "areas": { "type": "OBJECT", "nullable": true, "properties": { "area_total": { "type": "STRING", "nullable": true }, "area_privativa": { "type": "STRING", "nullable": true }, "area_comum": { "type": "STRING", "nullable": true }, "area_construida": { "type": "STRING", "nullable": true }, "area_util": { "type": "STRING", "nullable": true }, "area_real": { "type": "STRING", "nullable": true }, "area_reserva": { "type": "STRING", "nullable": true } } },
+                  "endereco": { "type": "STRING", "nullable": true },
+                  "cidade": { "type": "STRING", "nullable": true },
+                  "estado_uf": { "type": "STRING", "nullable": true },
+                  "dados_urbano": { "type": "OBJECT", "nullable": true, "properties": { "cadastro_municipal": { "type": "STRING", "nullable": true }, "numero_contribuinte": { "type": "STRING", "nullable": true } } },
+                  "dados_rural": { "type": "OBJECT", "nullable": true, "properties": { "nome_imovel": { "type": "STRING", "nullable": true }, "car": { "type": "STRING", "nullable": true }, "nirf": { "type": "STRING", "nullable": true }, "ccir": { "type": "STRING", "nullable": true }, "incra": { "type": "STRING", "nullable": true } } }
+                }
+              },
+              "proprietarios": { "type": "ARRAY", "nullable": true, "items": { "type": "OBJECT", "properties": { "nome": { "type": "STRING", "nullable": true }, "cpf": { "type": "STRING", "nullable": true }, "cnpj": { "type": "STRING", "nullable": true }, "rg": { "type": "STRING", "nullable": true }, "cnh": { "type": "STRING", "nullable": true }, "endereco": { "type": "STRING", "nullable": true }, "estado_civil": { "type": "STRING", "nullable": true }, "regime_bens": { "type": "STRING", "nullable": true }, "conjuge": { "type": "STRING", "nullable": true }, "menor_idade": { "type": "BOOLEAN" }, "participacao_proprietario": { "type": "STRING", "nullable": true } } } },
+              "adquirentes": { "type": "ARRAY", "nullable": true, "items": { "type": "OBJECT", "properties": { "nome": { "type": "STRING", "nullable": true }, "cpf": { "type": "STRING", "nullable": true }, "cnpj": { "type": "STRING", "nullable": true }, "rg": { "type": "STRING", "nullable": true }, "cnh": { "type": "STRING", "nullable": true }, "endereco": { "type": "STRING", "nullable": true }, "estado_civil": { "type": "STRING", "nullable": true }, "regime_bens": { "type": "STRING", "nullable": true }, "conjuge": { "type": "STRING", "nullable": true }, "menor_idade": { "type": "BOOLEAN" }, "participacao_proprietario": { "type": "STRING", "nullable": true } } } },
+              "transmitentes": { "type": "ARRAY", "nullable": true, "items": { "type": "OBJECT", "properties": { "nome": { "type": "STRING", "nullable": true }, "cpf": { "type": "STRING", "nullable": true }, "cnpj": { "type": "STRING", "nullable": true }, "rg": { "type": "STRING", "nullable": true }, "cnh": { "type": "STRING", "nullable": true }, "estado_civil": { "type": "STRING", "nullable": true }, "endereco": { "type": "STRING", "nullable": true }, "menor_idade": { "type": "BOOLEAN" } } } },
+              "credor": { "type": "OBJECT", "nullable": true, "properties": { "nome": { "type": "STRING", "nullable": true }, "cnpj": { "type": "STRING", "nullable": true }, "cpf": { "type": "STRING", "nullable": true }, "endereco": { "type": "STRING", "nullable": true } } },
+              "devedores": { "type": "ARRAY", "nullable": true, "items": { "type": "OBJECT", "properties": { "nome": { "type": "STRING", "nullable": true }, "cnpj": { "type": "STRING", "nullable": true }, "cpf": { "type": "STRING", "nullable": true }, "endereco": { "type": "STRING", "nullable": true } } } },
+              "exequente": { "type": "OBJECT", "nullable": true, "properties": { "nome": { "type": "STRING", "nullable": true }, "cnpj": { "type": "STRING", "nullable": true }, "cpf": { "type": "STRING", "nullable": true }, "endereco": { "type": "STRING", "nullable": true } } },
+              "executados": { "type": "ARRAY", "nullable": true, "items": { "type": "OBJECT", "properties": { "nome": { "type": "STRING", "nullable": true }, "cnpj": { "type": "STRING", "nullable": true }, "cpf": { "type": "STRING", "nullable": true }, "endereco": { "type": "STRING", "nullable": true } } } }
+            }
+          }
+        },
+        "required": ["idx", "label", "label_tipo", "texto", "score", "pagina", "extracoes"]
+      }
+    },
+    "proprietarios_atuais": {
+      "type": "ARRAY",
+      "description": "Lista dos proprietários atuais do imóvel, consolidados a partir dos blocos.",
+      "items": {
+        "type": "OBJECT",
+        "properties": {
+          "nome": { "type": "STRING", "nullable": true },
+          "cpf": { "type": "STRING", "nullable": true },
+          "cnpj": { "type": "STRING", "nullable": true },
+          "rg": { "type": "STRING", "nullable": true },
+          "cnh": { "type": "STRING", "nullable": true },
+          "endereco": { "type": "STRING", "nullable": true },
+          "estado_civil": { "type": "STRING", "nullable": true },
+          "regime_bens": { "type": "STRING", "nullable": true },
+          "conjuge": { "type": "STRING", "nullable": true },
+          "menor_idade": { "type": "BOOLEAN" },
+          "participacao_proprietario": { "type": "STRING", "nullable": true }
+        },
+        "required": ["nome", "menor_idade"]
+      }
+    }
+  },
+  "required": ["tempo_processamento_rea", "numero_matricula", "nome_cartorio", "localizacao_cartorio", "total_paginas", "total_blocos", "blocos", "proprietarios_atuais"]
+}
